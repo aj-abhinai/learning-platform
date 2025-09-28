@@ -5,6 +5,7 @@ import VideoEmbed from '@/components/VideoEmbed';
 import NotesSection from '@/components/NotesSection';
 import TopicCard from '@/components/TopicCard';
 import BackButton from '@/components/BackButton';
+import { SubjectPageSkeleton } from '@/components/LoadingSkeleton';
 import { Subject, Topic } from '@/lib/types';
 
 interface SubjectPageClientProps {
@@ -41,13 +42,7 @@ export default function SubjectPageClient({ subjectId }: SubjectPageClientProps)
   };
 
   if (loading) {
-    return (
-      <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8">
-        <div className="flex justify-center items-center h-64">
-          <div className="text-lg text-gray-600">Loading...</div>
-        </div>
-      </div>
-    );
+    return <SubjectPageSkeleton />;
   }
 
   if (!subject) {

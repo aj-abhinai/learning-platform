@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import SubjectCard from '@/components/SubjectCard';
 import SearchBar from '@/components/SearchBar';
 import Footer from '@/components/Footer';
+import { HomePageSkeleton } from '@/components/LoadingSkeleton';
 import { LearningHubData } from '@/lib/types';
 
 export default function Home() {
@@ -47,13 +48,7 @@ export default function Home() {
   };
 
   if (loading) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex justify-center items-center h-64">
-          <div className="text-lg text-gray-600">Loading...</div>
-        </div>
-      </div>
-    );
+    return <HomePageSkeleton />;
   }
 
   return (
